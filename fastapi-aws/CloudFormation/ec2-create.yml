@@ -1,0 +1,10 @@
+Resources:
+  SimpleEC2Instance:
+    Type: "AWS::EC2::Instance"
+    Properties:
+      InstanceType: t2.micro
+      ImageId: ami-0861f4e788f5069dd
+      SubnetId: subnet-0dbb851a29041d13e
+      Tags:
+        - Key: Name
+          Value: MySimpleInstance

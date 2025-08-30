@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@hey-api/openapi-ts": "^0.81.1"
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>S3 Files</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px;
+        }
+        .gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .filename {
+            text-align: center;
+            margin-top: 5px;
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+        .file-url {
+            text-align: center;
+            margin-top: 5px;
+            font-size: 14px;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h1>Files in Bucket: {{ bucket_name }}</h1>
+    <div class="gallery">
+        {% for file in files %}
+        <div>
+            {% set ext = file.name.split('.')[-1].lower() %}
+            {% if ext in ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'] %}
+                <img src="{{ file.url }}" alt="{{ file.name }}">
+            {% else %}
+                <div class="file-url">
+                    <a href="{{ file.url }}" target="_blank">{{ file.url }}</a>
+                </div>
+            {% endif %}
+            <div class="filename">{{ file.name }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

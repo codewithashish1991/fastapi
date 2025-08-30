@@ -1,0 +1,47 @@
+# this template will create EC2 with Nginx and a sample webpage, security group to allow http and an Elastic IP
+Resources:
+  SimpleEC2Instance:
+    Type: "AWS::EC2::Instance"
+    Properties:
+      InstanceType: t2.micro
+      ImageId: ami-0861f4e788f5069dd
+      SubnetId: subnet-0bdf976fa577a07cd
+      SecurityGroupIds:
+        - !Ref InstanceSecurityGroup
+      Tags:
+        - Key: Name
+          Value: MySimpleInstance
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          yum update -y
+          yum install -y nginx
+          systemctl start nginx
+          systemctl enable nginx
+          
+          # create a sample index.html
+          echo "<html>
+          <head>
+            <title>Welcome to nginx on AWS</title>
+          </head>
+          <body>
+            <h1>Welcome to Nginx on AWS</h1>
+            <p>This is a sample webpage served by Nginx on an AWS EC2 Instance.</p>
+          </body>
+          </html>" > /usr/share/nginx/html/index.html
+
+  InstanceSecurityGroup:
+    Type: "AWS::EC2::SecurityGroup"
+    Properties:
+      GroupDescription: "Enable HTTP access"
+      VpcId: vpc-09db7c8a95ae66080
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+
+  ElasticIP:
+    Type: "AWS::EC2::EIP"
+    Properties:
+      InstanceId: !Ref SimpleEC2Instance

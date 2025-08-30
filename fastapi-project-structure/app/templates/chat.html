@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat</title>
+</head>
+<body>
+<h2>Live Chat </h2>
+<div id="chat-box"></div>
+<input id="message-input" type="text" placeholder="Type a message...">
+<button id="send-btn">Send</button>
+<script>
+  const chatBox = document.getElementById("chat-box");
+  const input = document.getElementById("message-input");
+  const sendBtn = document.getElementById("send-btn");
+
+  const ws = new WebSocket(`ws://${window.location.host}/chat/ws`);
+
+   ws.onmessage = (event) => {
+        const msg = document.createElement("div");
+        msg.textContent = event.data;
+        chatBox.appendChild(msg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    };
+
+    sendBtn.onclick = () => {
+        if (input.value.trim() !== "") {
+            ws.send(input.value);
+            input.value = "";
+        }
+    };
+
+    input.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            sendBtn.click();
+        }
+    });
+</script>
+</body>
+</html>
